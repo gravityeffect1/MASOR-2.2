@@ -1,0 +1,20 @@
+{
+  "n_images": 1694,
+  "n_case_groups": 267,
+  "outer_folds": 5,
+  "unique_sample_ids": true,
+  "case_groups_crossing_outer_folds": 0,
+  "exact_image_hashes_crossing_outer_folds": 0,
+  "prediction_argmax_matches": true,
+  "pixel_count": 84998144,
+  "manifest_sha256": "ed399191bde4285aaefebb16fccc2b2ce1357048c656dcd5dc3713a629fd41ee",
+  "bootstrap_seed_new_metrics": 20261201,
+  "new_confusion_metric_draws": 5000,
+  "new_adk_auc_draws": 2000,
+  "exact_image_grade": 1528,
+  "undergraded": 83,
+  "overgraded": 83,
+  "absolute_error_2plus": 4,
+  "undergraded_2plus": 2,
+  "source_oof_per_image_sha256": "f957f0ff51b777e0eb8b04df87d95ba740ba2e3bc10b6c736ff554098fbde18f"
+}

@@ -1,0 +1,170 @@
+{
+  "config": {
+    "PINNED": {
+      "timm": "1.0.19",
+      "scikit-learn": "1.5.2",
+      "scikit-image": "0.24.0"
+    },
+    "NOTEBOOK_VERSION": "MASOR-2.2",
+    "SEED": 42,
+    "AMP_ENABLED": true,
+    "PIN_MEMORY": true,
+    "ABLATION": "full",
+    "GROUP_LEVEL": "case",
+    "SMOKE": false,
+    "N_OUTER_FOLDS": 5,
+    "N_INNER_FOLDS": 5,
+    "FOLDS_TO_RUN": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "SPLIT_SEARCH_BASE": 42,
+    "SPLIT_SEARCH_TRIALS": 200,
+    "IMAGE_SIZE": 224,
+    "SOURCE_MASK_THRESHOLD": 128,
+    "SEM_CLASS_NAMES": [
+      "background",
+      "normal_gland",
+      "low_grade",
+      "high_grade",
+      "adk_invasion"
+    ],
+    "GRADE_NAMES": [
+      "normal_gland",
+      "low_grade",
+      "high_grade",
+      "adk_invasion"
+    ],
+    "GRADE_ORDER": {
+      "normal_gland": 0,
+      "low_grade": 1,
+      "high_grade": 2,
+      "adk_invasion": 3
+    },
+    "SEM_INDEX": {
+      "background": 0,
+      "normal_gland": 1,
+      "low_grade": 2,
+      "high_grade": 3,
+      "adk_invasion": 4
+    },
+    "N_GRADES": 4,
+    "FOLDER_TO_CLASS": {
+      "Adenocarcinoma": "adk_invasion",
+      "High-grade IN": "high_grade",
+      "Low-grade IN": "low_grade",
+      "Normal": "normal_gland"
+    },
+    "BACKBONE": "convnext_tiny.in12k_ft_in1k",
+    "BACKBONE_PRETRAINED": true,
+    "GRADE_HEAD": "prototype",
+    "FPN_DIM": 128,
+    "PROJ_DIM": 64,
+    "PROTO_TEMP": 0.2,
+    "PROTO_RESIDUAL_SCALE": 0.05,
+    "PROTO_MIN_GAP": 0.1,
+    "EPOCHS": 70,
+    "PATIENCE": 14,
+    "BATCH_SIZE": 8,
+    "NUM_WORKERS": 2,
+    "LR": 0.0003,
+    "WEIGHT_DECAY": 0.0001,
+    "GRAD_CLIP": 2.0,
+    "SAMPLER_CLASS_ALPHA": 0.5,
+    "SAMPLER_GROUP_ALPHA": 0.5,
+    "GRADE_CE_ALPHA": 0.25,
+    "W_BIN_DICE": 0.55,
+    "W_BIN_BCE": 0.35,
+    "W_BIN_EDGE": 0.1,
+    "W_IMAGE_GRADE": 0.8,
+    "W_WEAK_PIXEL_WARM": 0.25,
+    "W_WEAK_PIXEL_LATE": 0.05,
+    "W_SOFTGRADE": 0.3,
+    "W_INFO_NCE": 0.1,
+    "W_HGD_MARGIN": 0.15,
+    "W_PROTO_RESIDUAL": 0.01,
+    "SOFTGRADE_WARMUP_EPOCHS": 10,
+    "EMA_DECAY": 0.995,
+    "SOFTGRADE_CONF_POWER": 2.0,
+    "SOFTGRADE_MIN_WEIGHT": 0.1,
+    "MIN_SELECT_EPOCH": 10,
+    "LSE_TAU": 0.2,
+    "MARGIN_MODE": "hgd",
+    "HGD_MARGIN": 0.2,
+    "HGD_INDEX": 2,
+    "LGD_INDEX": 1,
+    "ADC_INDEX": 3,
+    "INFO_NCE_WARMUP_EPOCHS": 3,
+    "INFO_NCE_TEMPERATURE": 0.1,
+    "INFO_NCE_MAX_ANCHORS": 256,
+    "STAIN_H_SCALE": [
+      0.8,
+      1.2
+    ],
+    "STAIN_E_SCALE": [
+      0.8,
+      1.2
+    ],
+    "STAIN_H_SHIFT": [
+      -0.025,
+      0.025
+    ],
+    "STAIN_E_SHIFT": [
+      -0.025,
+      0.025
+    ],
+    "STAIN_EVAL_REPEATS": 3,
+    "STAIN_EVAL_STRENGTHS": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "BIN_THRESHOLDS": [
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6
+    ],
+    "PRIOR_LAMBDAS": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "DEFAULT_BIN_THRESHOLD": 0.5,
+    "DEFAULT_PRIOR_LAMBDA": 0.5,
+    "TTA_ENABLE": true,
+    "TTA_OPS": [
+      "id",
+      "hflip",
+      "vflip",
+      "rot90"
+    ],
+    "BOOTSTRAP_ITERS": 5000,
+    "BOOTSTRAP_ITERS_IMAGE": 2000,
+    "ECE_BINS": 15,
+    "EXPERIMENT_TAG": "masor22_full_case_s42"
+  },
+  "env": {
+    "python": "3.12.13",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "timm": "1.0.19",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.5.2",
+    "scikit-image": "0.24.0",
+    "gpu": "Tesla T4"
+  },
+  "ablation_overrides": {}
+}

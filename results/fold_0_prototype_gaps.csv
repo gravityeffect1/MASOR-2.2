@@ -1,0 +1,4 @@
+gap,value
+normal_gland->low_grade,0.76779073
+low_grade->high_grade,0.72726876
+high_grade->adk_invasion,0.7366881

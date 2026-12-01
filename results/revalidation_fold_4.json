@@ -1,0 +1,110 @@
+{
+  "fold": 4,
+  "n_test_images": 399,
+  "bin_threshold": 0.45,
+  "prior_lambda": 2.0,
+  "binary_dice": 0.9361233668552066,
+  "macro_fg_dice": 0.7708836397596055,
+  "dice_background": 0.8727339987624095,
+  "dice_normal_gland": 0.8416318911786477,
+  "dice_low_grade": 0.9150109378145495,
+  "dice_high_grade": 0.4982464828469595,
+  "dice_adk_invasion": 0.8286452471982653,
+  "img_accuracy": 0.8922305764411027,
+  "pixel_confusion": {
+    "labels": [
+      "background",
+      "normal_gland",
+      "low_grade",
+      "high_grade",
+      "adk_invasion"
+    ],
+    "counts": [
+      [
+        5838957,
+        16177,
+        185560,
+        104595,
+        739083
+      ],
+      [
+        16879,
+        392272,
+        48024,
+        0,
+        0
+      ],
+      [
+        251408,
+        66546,
+        5211125,
+        142374,
+        363
+      ],
+      [
+        65094,
+        0,
+        273776,
+        732445,
+        340325
+      ],
+      [
+        324130,
+        0,
+        0,
+        549037,
+        4722054
+      ]
+    ]
+  },
+  "torch": "2.13.0",
+  "device": "cpu",
+  "comparison_to_fold_comparison_csv": {
+    "binary_dice": {
+      "rerun": 0.9361233668552066,
+      "reported": 0.9320745083129393,
+      "abs_diff": 0.004048858542267331
+    },
+    "macro_fg_dice": {
+      "rerun": 0.7708836397596055,
+      "reported": 0.7668154814533877,
+      "abs_diff": 0.004068158306217762
+    },
+    "dice_background": {
+      "rerun": 0.8727339987624095,
+      "reported": 0.8710147131010456,
+      "abs_diff": 0.001719285661363923
+    },
+    "dice_normal_gland": {
+      "rerun": 0.8416318911786477,
+      "reported": 0.8363367053608655,
+      "abs_diff": 0.005295185817782211
+    },
+    "dice_low_grade": {
+      "rerun": 0.9150109378145495,
+      "reported": 0.9143574937561602,
+      "abs_diff": 0.0006534440583892964
+    },
+    "dice_high_grade": {
+      "rerun": 0.4982464828469595,
+      "reported": 0.4939001067117535,
+      "abs_diff": 0.004346376135205998
+    },
+    "dice_adk_invasion": {
+      "rerun": 0.8286452471982653,
+      "reported": 0.8226676199847714,
+      "abs_diff": 0.005977627213493819
+    },
+    "img_accuracy": {
+      "rerun": 0.8922305764411027,
+      "reported": 0.8922305764411027,
+      "abs_diff": 0.0
+    }
+  },
+  "per_image": {
+    "n_joined": 399,
+    "pixel_counts_identical": 2,
+    "image_pred_identical": 399,
+    "max_abs_prob_diff": 6.917611163892445e-07
+  }
+}

@@ -1,0 +1,5 @@
+level,n_reference_hgd,to_BG,to_Normal,to_LGD,to_HGD,to_ADC,share_of_fg_errors_to_LGD,share_of_fg_errors_to_ADC
+pixel,6381811,255180,0,997764,3879466,1249401,0.44401011941713225,0.5559898805828678
+image,186,0,0,30,109,47,0.38961038961038963,0.6103896103896104
+pixel_predicted_hgd,6755326,525224,31843,734555,3879466,1584238,,
+image_predicted_hgd,172,0,1,24,109,38,,

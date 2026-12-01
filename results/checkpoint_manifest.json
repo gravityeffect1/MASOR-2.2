@@ -1,0 +1,52 @@
+{
+  "version": "MASOR-2.2",
+  "experiment": "masor22_full_case_s42",
+  "group_level": "case",
+  "folds": [
+    {
+      "fold": 0,
+      "filename": "masor22_full_case_s42_fold_0_final.pt",
+      "size_MB": 109.18367767333984,
+      "sha256": "da1a17a3b7bb3092918ac46cf1d1ca3cfe68daee61853d5579423b320817ea02",
+      "bin_threshold": 0.35,
+      "prior_lambda": 1.0,
+      "best_epoch": 36
+    },
+    {
+      "fold": 1,
+      "filename": "masor22_full_case_s42_fold_1_final.pt",
+      "size_MB": 109.18367767333984,
+      "sha256": "97d66bdd22ffc4711f522479871af53d1798385d240f43f19413b988edef2075",
+      "bin_threshold": 0.4,
+      "prior_lambda": 2.0,
+      "best_epoch": 62
+    },
+    {
+      "fold": 2,
+      "filename": "masor22_full_case_s42_fold_2_final.pt",
+      "size_MB": 109.18367767333984,
+      "sha256": "a005d5bfd5be471d6fc29d74fe872a66447d9a18259eda727b0f31cb4b3e0ba5",
+      "bin_threshold": 0.5,
+      "prior_lambda": 0.25,
+      "best_epoch": 39
+    },
+    {
+      "fold": 3,
+      "filename": "masor22_full_case_s42_fold_3_final.pt",
+      "size_MB": 109.18367767333984,
+      "sha256": "9dfcddbdda6628e157ca445512eb1b17a7c3f2c606549964f71be5cf0a8f0880",
+      "bin_threshold": 0.5,
+      "prior_lambda": 2.0,
+      "best_epoch": 35
+    },
+    {
+      "fold": 4,
+      "filename": "masor22_full_case_s42_fold_4_final.pt",
+      "size_MB": 109.18367767333984,
+      "sha256": "85f530603bd65366854dc7ea28e33cc5e34c795ef718e98c99ed2bd4a5b333d2",
+      "bin_threshold": 0.45,
+      "prior_lambda": 2.0,
+      "best_epoch": 11
+    }
+  ]
+}

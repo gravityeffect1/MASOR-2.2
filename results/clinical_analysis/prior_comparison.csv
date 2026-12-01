@@ -1,0 +1,12 @@
+comparison,metric,delta,ci_lo,ci_hi,p_boot,n_images
+full|s42 minus full+no_prior|s42,binary_dice,0.0006072486853836,0.0003332138256707,0.0008924937561414,0.0,1694
+full|s42 minus full+no_prior|s42,macro_fg_dice,0.1242714808489984,0.0904388640427804,0.1563317993145624,0.0,1694
+full|s42 minus full+no_prior|s42,gmean_fg_dice,0.1367390808281751,0.0983053658419402,0.1772690495587831,0.0,1694
+full|s42 minus full+no_prior|s42,dice_high_grade,0.1698361695869999,0.1010335613764654,0.2406446076149228,0.0,1694
+full|s42 minus full+no_prior|s42,hd95_mean,-0.0913789712735493,-0.2019779659417654,0.016280614309645,0.09,1694
+full|s42 minus full+no_prior|s42,img_balanced_accuracy,0.0,0.0,0.0,1.0,1694
+full|s42 minus full+no_prior|s42,img_macro_f1,0.0,0.0,0.0,1.0,1694
+full|s42 minus full+no_prior|s42,img_qwk,0.0,0.0,0.0,1.0,1694
+full|s42 minus full+no_prior|s42,img_ordinal_mae,0.0,0.0,0.0,1.0,1694
+full|s42 minus full+no_prior|s42,img_auroc_advanced,2.716408393410585e-05,-8.280816674943736e-06,8.585219594127723e-05,0.195,1694
+full|s42 minus full+no_prior|s42,img_ece,-2.1271545614508225e-05,-0.0028182078065795,0.0034546333666349,0.926,1694

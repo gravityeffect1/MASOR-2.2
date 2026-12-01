@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use MASOR, please cite it using the metadata below."
+title: "MASOR: multi-task, ordinal-aware segmentation of colorectal histopathology"
+type: software
+version: "2.2"
+repository-code: "https://github.com/gravityeffect1/MASOR"
+authors:
+  - family-names: "Șova"
+    given-names: "Sara-Mihaela"
+    affiliation: "Carol Davila University of Medicine and Pharmacy; \"Victor Babeș\" National Institute of Pathology"
+    # TODO: add your ORCID before the first release, e.g.
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Savu"
+    given-names: "Leonard"
+    affiliation: "Carol Davila University of Medicine and Pharmacy"
+keywords:
+  - computational pathology
+  - colorectal cancer
+  - histopathology segmentation
+  - ordinal classification
+  - prototype learning
+  - EBHI-Seg
+references:
+  - type: article
+    title: "EBHI-Seg: A novel enteroscope biopsy histopathological hematoxylin and eosin image dataset for image segmentation tasks"
+    authors:
+      - family-names: "Shi"
+        given-names: "Liyu"
+    journal: "Frontiers in Medicine"
+    year: 2023
+    doi: "10.3389/fmed.2023.1114673"

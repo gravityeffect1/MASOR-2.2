@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>MASOR 2.2 architecture</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a5a00"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="470" fill="#ffffff"/>
+  <g stroke="#444" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M118 175 H148"/>
+    <path d="M288 175 H318"/>
+    <path d="M440 175 H470 V105 H496"/>
+    <path d="M470 175 V255 H496"/>
+    <path d="M656 105 H836 V178"/>
+    <path d="M656 255 H686"/>
+    <path d="M806 255 H836 V222"/>
+    <path d="M746 228 V198"/>
+    <path d="M650 135 V148"/>
+    <path d="M760 190 H774"/>
+    <path d="M896 200 H930"/>
+  </g>
+  <!-- input -->
+  <rect x="20" y="135" width="98" height="80" rx="6" fill="#f3e6f5" stroke="#9b59b6"/>
+  <text x="69" y="170" text-anchor="middle" font-weight="bold">H&amp;E tile</text>
+  <text x="69" y="188" text-anchor="middle" font-size="11">224 × 224</text>
+  <!-- encoder -->
+  <rect x="148" y="125" width="140" height="100" rx="6" fill="#e8eef9" stroke="#3b5ba5"/>
+  <text x="218" y="160" text-anchor="middle" font-weight="bold">ConvNeXt-Tiny</text>
+  <text x="218" y="178" text-anchor="middle" font-size="11">encoder, 4 stages</text>
+  <text x="218" y="194" text-anchor="middle" font-size="11">in12k → in1k init</text>
+  <!-- decoder -->
+  <rect x="318" y="125" width="122" height="100" rx="6" fill="#e8eef9" stroke="#3b5ba5"/>
+  <text x="379" y="160" text-anchor="middle" font-weight="bold">FPN decoder</text>
+  <text x="379" y="178" text-anchor="middle" font-size="11">128-d, ¼ resolution</text>
+  <text x="379" y="194" text-anchor="middle" font-size="11">shared features</text>
+  <!-- binary head -->
+  <rect x="496" y="75" width="160" height="60" rx="6" fill="#e6f4ea" stroke="#2e8b57"/>
+  <text x="576" y="100" text-anchor="middle" font-weight="bold">Binary head (1×1)</text>
+  <text x="576" y="118" text-anchor="middle" font-size="11">tissue foreground, fold τ</text>
+  <!-- prototype head -->
+  <rect x="496" y="215" width="160" height="80" rx="6" fill="#fdf1e3" stroke="#e67e22"/>
+  <text x="576" y="240" text-anchor="middle" font-weight="bold">Projector → z ∈ S⁶³</text>
+  <text x="576" y="258" text-anchor="middle" font-size="11">64-d, L2-normalised</text>
+  <text x="576" y="276" text-anchor="middle" font-size="11">−‖z − pₖ‖² / T + bₖ</text>
+  <!-- prototype axis -->
+  <rect x="686" y="228" width="120" height="54" rx="6" fill="#ffffff" stroke="#e67e22"/>
+  <line x1="698" y1="262" x2="794" y2="262" stroke="#999" stroke-width="1.5"/>
+  <circle cx="702" cy="262" r="6" fill="#2e8b57"/>
+  <circle cx="732" cy="262" r="6" fill="#e0b000"/>
+  <circle cx="762" cy="262" r="6" fill="#e67e22"/>
+  <circle cx="792" cy="262" r="6" fill="#c0392b"/>
+  <text x="746" y="244" text-anchor="middle" font-size="10">ordered prototypes</text>
+  <text x="746" y="278" text-anchor="middle" font-size="9" fill="#555">N · LGD · HGD · ADC</text>
+  <!-- image prior -->
+  <rect x="640" y="150" width="120" height="46" rx="6" fill="#fff8e1" stroke="#c9a227"/>
+  <text x="700" y="169" text-anchor="middle" font-size="11" font-weight="bold">masked LSE pool</text>
+  <text x="700" y="185" text-anchor="middle" font-size="11">image grade prior</text>
+  <!-- fusion -->
+  <rect x="776" y="180" width="120" height="40" rx="6" fill="#f2f2f2" stroke="#444"/>
+  <text x="836" y="197" text-anchor="middle" font-size="11" font-weight="bold">fuse (+ λ · log p)</text>
+  <text x="836" y="212" text-anchor="middle" font-size="11">inside foreground</text>
+  <!-- output -->
+  <rect x="930" y="170" width="58" height="60" rx="6" fill="#f3e6f5" stroke="#9b59b6"/>
+  <text x="959" y="194" text-anchor="middle" font-size="11" font-weight="bold">grade</text>
+  <text x="959" y="210" text-anchor="middle" font-size="11" font-weight="bold">map</text>
+  <!-- training-only -->
+  <rect x="20" y="330" width="968" height="122" rx="8" fill="#fffaf0" stroke="#8a5a00" stroke-dasharray="5 4"/>
+  <text x="34" y="352" font-weight="bold" fill="#8a5a00">Training only</text>
+  <g font-size="12">
+    <text x="34" y="378">• <tspan font-weight="bold">Stain InfoNCE</tspan>: same-location positives between clean and H&amp;E-perturbed views on the shared 64-d features</text>
+    <text x="34" y="400">• <tspan font-weight="bold">EMA teacher</tspan> (decay 0.995): soft, ordinal-adjacent pseudo-grades after warm-up</text>
+    <text x="34" y="422">• <tspan font-weight="bold">High-grade margin</tspan>: HGD pixels closer to p_HGD than to p_LGD / p_ADC · binary Dice + BCE + edge loss · image-level CE on LSE pool</text>
+    <text x="34" y="444" fill="#555">Gaps between prototypes = softplus(θ) + 0.1 (cumulative, centred) → order normal → low-grade → high-grade → adenocarcinoma is enforced by construction</text>
+  </g>
+  <path d="M576 330 V300" stroke="#8a5a00" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#d)"/>
+  <text x="500" y="30" text-anchor="middle" font-size="17" font-weight="bold">MASOR 2.2 — decoupled localisation + ordinal prototype grading</text>
+  <text x="500" y="52" text-anchor="middle" font-size="12" fill="#555">Inference: 4-view TTA (id, h-flip, v-flip, rot90); τ and λ selected per fold on validation only</text>
+</svg>

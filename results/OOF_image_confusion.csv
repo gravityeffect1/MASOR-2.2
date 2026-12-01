@@ -1,0 +1,5 @@
+,pred_normal_gland,pred_low_grade,pred_high_grade,pred_adk_invasion
+true_normal_gland,65,10,1,0
+true_low_grade,13,599,24,1
+true_high_grade,0,30,109,47
+true_adk_invasion,0,2,38,755
