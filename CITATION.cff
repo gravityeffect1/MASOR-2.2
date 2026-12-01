@@ -8,8 +8,7 @@ authors:
   - family-names: "Șova"
     given-names: "Sara-Mihaela"
     affiliation: "Carol Davila University of Medicine and Pharmacy; \"Victor Babeș\" National Institute of Pathology"
-    # TODO: add your ORCID before the first release, e.g.
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0009-0004-2425-116X"
   - family-names: "Savu"
     given-names: "Leonard"
     affiliation: "Carol Davila University of Medicine and Pharmacy"
