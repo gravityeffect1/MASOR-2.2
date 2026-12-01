@@ -5,6 +5,14 @@
 
 MASOR is an annotation-aware deep learning framework for **foreground localisation, ordinal-aware semantic tissue mapping and image-level histological grading** in H&E colorectal biopsy images. A ConvNeXt-Tiny/FPN encoder-decoder combines independent foreground supervision with ordered morphology prototypes, contrastive H&E perturbation learning and EMA-based weak-label refinement.
 
+## Architecture overview
+
+![MASOR 2.2 architecture](figures/architecture.svg)
+
+*Figure 1. Annotation-aware localisation and ordinal
+morphology learning in MASOR 2.2.*
+
+
 **1,694 images · 267 inferred case groups · five case-grouped outer folds · 28.6M parameters**
 
 ## Clinical findings at a glance
