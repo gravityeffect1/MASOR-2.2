@@ -3,7 +3,7 @@ message: "If you use MASOR, please cite it using the metadata below."
 title: "MASOR: multi-task, ordinal-aware segmentation of colorectal histopathology"
 type: software
 version: "2.2"
-repository-code: "https://github.com/gravityeffect1/MASOR"
+repository-code: "https://github.com/gravityeffect1/MASOR-2.2"
 authors:
   - family-names: "Șova"
     given-names: "Sara-Mihaela"
