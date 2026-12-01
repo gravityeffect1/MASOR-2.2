@@ -5,12 +5,39 @@
 
 MASOR is an annotation-aware deep learning framework for **foreground localisation, ordinal-aware semantic tissue mapping and image-level histological grading** in H&E colorectal biopsy images. A ConvNeXt-Tiny/FPN encoder-decoder combines independent foreground supervision with ordered morphology prototypes, contrastive H&E perturbation learning and EMA-based weak-label refinement.
 
-## MASOR 2.2 framework
+## Methodological framework
 
-![MASOR 2.2 framework](figures/MASOR_2.2_detailed_figure.svg)
+![MASOR 2.2 architecture](figures/MASOR_2.2_Figure1.png)
 
-*Figure 1. Annotation-aware localisation and ordinal
-morphology learning in MASOR 2.2.*
+### Figure 1. Annotation-aware ordinal morphology learning in MASOR 2.2
+
+**(a) Architecture and inference pathway.** H&E-stained colorectal histopathology images are processed through an ImageNet-pretrained ConvNeXt-Tiny encoder and a multi-scale feature pyramid decoder. Independent foreground localisation and dense 64-dimensional morphology projection decouple tissue detection from histological grade assignment. Spatial prototype-distance logits are aggregated through foreground-masked log-sum-exp pooling to obtain image-level grade probabilities. These probabilities are subsequently incorporated as a semantic prior, refining the final pixel-level predictions.
+
+**(b) Ordered morphology prototype geometry.** Histological categories are represented through trainable prototypes positioned along a learned ordinal axis, with strictly positive inter-centre distances and regularised residual vectors. Spatial grade logits are derived from temperature-scaled squared Euclidean distances between morphology embeddings and class prototypes.
+
+**(c) Multi-objective training framework.** Annotation-aware binary and weak semantic supervision are integrated with feature-level H&E stain contrastive learning, exponential-moving-average SoftGrade refinement and high-grade neighbour-margin regularisation. Training-specific operations are distinguished from the inference pathway.
+
+Histological examples and prediction overlays originate from saved MASOR 2.2 out-of-fold evaluation outputs. Feature representations and prototype-space projections are schematic illustrations of the implemented mathematical formulation.
+
+## Dataset and experimental design
+
+![MASOR 2.2 validation framework](figures/MASOR_2.2_Figure2.png)
+
+### Figure 2. Dataset characterisation, annotation provenance and case-grouped validation
+
+**(a) Dataset selection and cohort construction.** MASOR 2.2 was evaluated on a four-category subset of the EBHI-Seg colorectal histopathology dataset, comprising 1,694 H&E image–mask pairs distributed across 267 inferred case groups.
+
+**(b) Histological composition.** The evaluation dataset includes 76 normal, 637 low-grade intraepithelial neoplasia, 186 high-grade intraepithelial neoplasia and 795 adenocarcinoma images. Representative histological examples illustrate the four categories and their associated class imbalance.
+
+**(c) Annotation hierarchy and weak semantic supervision.** Independently supplied foreground annotations and image-level histological diagnoses are combined to construct derived semantic reference masks. Histological grade labels are assigned to annotated foreground pixels, while background pixels retain a separate class index.
+
+**(d) Case-grouped partitioning and leakage prevention.** Related images are assigned to common inferred case groups before outer-fold partitioning. Manifest-based integrity checks identified no recorded case groups or identical source-image SHA-256 hashes shared across outer test folds.
+
+**(e) Cross-validation protocol.** Five case-grouped outer folds provide held-out evaluation partitions. Group-aware development splits are used for model optimisation, checkpoint selection and calibration, independently of the corresponding outer test set.
+
+**(f) Out-of-fold aggregation and statistical evaluation.** Held-out predictions are pooled across all five folds to evaluate tissue segmentation, ordinal grading and clinically motivated discrimination endpoints. Case-cluster bootstrap resampling provides uncertainty estimates while preserving within-group dependence.
+
+The experimental design supports retrospective image-level evaluation. Inferred case identifiers do not constitute independently verified patient identities, and derived semantic references should not be interpreted as independently delineated microscopic grade boundaries.
 
 
 **1,694 images · 267 inferred case groups · five case-grouped outer folds · 28.6M parameters**
